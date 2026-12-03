@@ -1589,3 +1589,268 @@ img {
         flex-direction: column;
     }
 }
+
+
+/* --- 21. Gemini API Key Panel --- */
+.gemini-key-panel {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    border: 1px solid rgba(99, 102, 241, 0.3);
+    border-radius: var(--radius-md);
+    padding: 20px 24px;
+    margin-bottom: 28px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+}
+
+.gemini-key-inner {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.gemini-key-icon {
+    font-size: 1.5rem;
+    flex-shrink: 0;
+}
+
+.gemini-key-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1;
+    min-width: 200px;
+}
+
+.gemini-key-label {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.7);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.gemini-key-input {
+    width: 100%;
+    padding: 10px 14px;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1.5px solid rgba(255, 255, 255, 0.15);
+    border-radius: var(--radius-sm);
+    color: var(--color-white);
+    font-size: 0.95rem;
+    font-family: 'Courier New', monospace;
+    transition: var(--transition);
+    outline: none;
+}
+
+.gemini-key-input:focus {
+    border-color: rgba(99, 102, 241, 0.6);
+    background: rgba(255, 255, 255, 0.1);
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.12);
+}
+
+.gemini-key-input::placeholder {
+    color: rgba(255, 255, 255, 0.3);
+    font-family: inherit;
+}
+
+.btn-save-key {
+    padding: 10px 22px;
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    color: white;
+    border: none;
+    border-radius: var(--radius-full);
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: var(--transition);
+    white-space: nowrap;
+    flex-shrink: 0;
+    box-shadow: 0 4px 14px rgba(99, 102, 241, 0.35);
+}
+
+.btn-save-key:hover {
+    background: linear-gradient(135deg, #4f46e5, #7c3aed);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(99, 102, 241, 0.45);
+}
+
+.gemini-key-hint {
+    font-size: 0.8rem;
+    margin-top: 10px;
+    padding-left: 2px;
+}
+
+.gemini-key-hint--ok {
+    color: var(--color-primary);
+}
+
+.gemini-key-hint--warn {
+    color: #f59e0b;
+}
+
+
+/* --- 22. AI Tip Button --- */
+.btn-ai-tip {
+    width: 100%;
+    padding: 10px 20px;
+    background: linear-gradient(135deg, #1a1a2e, #16213e);
+    color: white;
+    border: 1px solid rgba(99, 102, 241, 0.4);
+    border-radius: var(--radius-full);
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    letter-spacing: 0.2px;
+}
+
+.btn-ai-tip:hover:not(:disabled) {
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    border-color: transparent;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 16px rgba(99, 102, 241, 0.35);
+}
+
+.btn-ai-tip:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+
+/* --- 23. AI Tip Box --- */
+.ai-tip-box {
+    background: linear-gradient(135deg, #0f0f23, #1a1a3e);
+    border: 1px solid rgba(99, 102, 241, 0.25);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    animation: slideIn 0.3s ease;
+}
+
+.ai-tip-box.hidden {
+    display: none;
+}
+
+.ai-tip-content {
+    padding: 18px 20px;
+}
+
+.ai-tip-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    color: white;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    padding: 3px 10px;
+    border-radius: var(--radius-full);
+    margin-bottom: 14px;
+}
+
+.ai-tip-section {
+    margin-bottom: 14px;
+}
+
+.ai-tip-section:last-of-type {
+    margin-bottom: 0;
+}
+
+.ai-tip-section-title {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.55);
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    margin-bottom: 6px;
+}
+
+.ai-tip-text {
+    font-size: 0.88rem;
+    color: rgba(255, 255, 255, 0.85);
+    line-height: 1.65;
+}
+
+.ai-tip-checklist {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 0;
+    margin: 0;
+}
+
+.ai-tip-checklist li {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 0.88rem;
+    color: rgba(255, 255, 255, 0.85);
+    line-height: 1.55;
+}
+
+.ai-tip-checklist li::before {
+    content: '✓';
+    color: var(--color-primary);
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 1px;
+}
+
+.ai-tip-disclaimer {
+    font-size: 0.72rem;
+    color: rgba(255, 255, 255, 0.3);
+    text-align: right;
+    margin-top: 12px;
+    font-style: italic;
+}
+
+.ai-tip-loading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 18px 20px;
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.88rem;
+}
+
+.ai-tip-spinner {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border: 2px solid rgba(99, 102, 241, 0.3);
+    border-top-color: #6366f1;
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+    flex-shrink: 0;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.ai-tip-error {
+    padding: 14px 20px;
+    color: #fca5a5;
+    font-size: 0.85rem;
+    line-height: 1.5;
+}
+
+
+/* --- 24. Gemini Panel responsive tweaks --- */
+@media (max-width: 600px) {
+    .gemini-key-inner {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .btn-save-key {
+        width: 100%;
+        justify-content: center;
+    }
+}

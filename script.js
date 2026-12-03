@@ -452,11 +452,182 @@ function buildAvailableCard(donation) {
                     Donated by <strong>${escapeHtml(donation.donorName)}</strong>
                     · Listed ${new Date(donation.createdAt).toLocaleDateString('en-IN', { day:'2-digit', month:'short' })}
                 </div>
+                <button class="btn-ai-tip" onclick="fetchAiTip('${donation.id}', this)" title="Get AI-powered safety and pickup advice">
+                    ✨ AI Safety &amp; Pickup Tip
+                </button>
+                <div class="ai-tip-box hidden" id="ai-tip-${donation.id}"></div>
                 <button class="btn-claim" onclick="openClaimModal('${donation.id}')">
                     🤝 Claim Donation
                 </button>
             </div>
         </div>`;
+}
+
+
+// -----------------------------------------------
+// GEMINI API KEY — save / load
+// -----------------------------------------------
+const GEMINI_KEY_STORAGE = 'foodrescue_gemini_key';
+
+function getGeminiKey() {
+    return localStorage.getItem(GEMINI_KEY_STORAGE) || '';
+}
+
+function saveGeminiKey(key) {
+    localStorage.setItem(GEMINI_KEY_STORAGE, key);
+}
+
+/** Wires up the Save Key button and pre-fills the input if a key already exists. */
+function initGeminiKeyPanel() {
+    const input     = document.getElementById('gemini-api-key-input');
+    const saveBtn   = document.getElementById('btn-save-gemini-key');
+    const statusEl  = document.getElementById('gemini-key-status');
+    if (!input || !saveBtn) return;
+
+    // Pre-fill masked value if a key is already stored
+    const existing = getGeminiKey();
+    if (existing) {
+        input.value = existing;
+        statusEl.textContent = '✅ Key loaded from storage.';
+        statusEl.className = 'gemini-key-hint gemini-key-hint--ok';
+    }
+
+    saveBtn.addEventListener('click', () => {
+        const key = input.value.trim();
+        if (!key) {
+            statusEl.textContent = '⚠️ Please paste your Gemini API key first.';
+            statusEl.className = 'gemini-key-hint gemini-key-hint--warn';
+            return;
+        }
+        saveGeminiKey(key);
+        statusEl.textContent = '✅ Key saved to localStorage.';
+        statusEl.className = 'gemini-key-hint gemini-key-hint--ok';
+    });
+}
+
+
+// -----------------------------------------------
+// GEMINI AI TIP — fetch and render
+// -----------------------------------------------
+
+/**
+ * Calls the Gemini API to get a food-safety tip and NGO pickup checklist
+ * for the given donation, then displays the result inside the card.
+ *
+ * @param {string} donationId  - ID of the donation
+ * @param {HTMLButtonElement} btn - The button that was clicked
+ */
+async function fetchAiTip(donationId, btn) {
+    const savedKey = getGeminiKey();
+    if (!savedKey) {
+        alert('Please save your Gemini API key at the top of the page first.');
+        return;
+    }
+
+    // Retrieve donation details so we can build a specific prompt
+    const donations = getDonations();
+    const donation  = donations.find(d => d.id === donationId);
+    if (!donation) return;
+
+    const tipBox = document.getElementById('ai-tip-' + donationId);
+    if (!tipBox) return;
+
+    // Show loading state
+    btn.disabled = true;
+    btn.textContent = '⏳ Thinking…';
+    tipBox.classList.remove('hidden');
+    tipBox.innerHTML = '<div class="ai-tip-loading"><span class="ai-tip-spinner"></span> Asking Gemini…</div>';
+
+    const prompt =
+        `You are a food-safety and logistics expert helping NGOs rescue surplus food.\n` +
+        `Food item: "${donation.foodName}" (${donation.quantity} ${donation.unit}, category: ${donation.category}).\n` +
+        `Pickup location: ${donation.location}. Pickup deadline: ${formatDateTime(donation.expiry)}.\n\n` +
+        `Provide exactly:\n` +
+        `1. A 2-sentence food safety and shelf-life tip specific to this food item.\n` +
+        `2. A short 2-item NGO pickup checklist for safely collecting this item.\n\n` +
+        `Format your reply with these exact headings:\n` +
+        `**Food Safety Tip:**\n<your 2-sentence tip>\n\n` +
+        `**NGO Pickup Checklist:**\n- <item 1>\n- <item 2>`;
+
+    const requestBody = {
+        contents: [{ parts: [{ text: prompt }] }]
+    };
+
+    try {
+        const response = await fetch(
+            'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent',
+            {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'x-goog-api-key': savedKey
+                },
+                body: JSON.stringify(requestBody)
+            }
+        );
+
+        if (!response.ok) {
+            const errData = await response.json().catch(() => ({}));
+            const errMsg  = errData?.error?.message || `HTTP ${response.status}`;
+            throw new Error(errMsg);
+        }
+
+        const data   = await response.json();
+        const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+
+        if (!rawText) throw new Error('Empty response from Gemini.');
+
+        tipBox.innerHTML = renderAiTip(rawText);
+        btn.textContent = '✨ Refresh Tip';
+    } catch (err) {
+        tipBox.innerHTML = `<div class="ai-tip-error">⚠️ ${escapeHtml(err.message)}</div>`;
+        btn.textContent = '✨ AI Safety &amp; Pickup Tip';
+    } finally {
+        btn.disabled = false;
+    }
+}
+
+/**
+ * Converts the raw Gemini markdown-ish text into clean HTML
+ * for display inside the tip box.
+ */
+function renderAiTip(raw) {
+    // Split on the two expected headings
+    const safetyMatch   = raw.match(/\*\*Food Safety Tip:\*\*\s*([\s\S]*?)(?=\*\*NGO Pickup Checklist:\*\*|$)/i);
+    const checklistMatch = raw.match(/\*\*NGO Pickup Checklist:\*\*\s*([\s\S]*?)$/i);
+
+    let html = '<div class="ai-tip-content">';
+    html += '<div class="ai-tip-badge">✨ AI-Generated Tip</div>';
+
+    if (safetyMatch && safetyMatch[1].trim()) {
+        html += `<div class="ai-tip-section">
+                    <div class="ai-tip-section-title">🛡️ Food Safety Tip</div>
+                    <p class="ai-tip-text">${escapeHtml(safetyMatch[1].trim())}</p>
+                 </div>`;
+    }
+
+    if (checklistMatch && checklistMatch[1].trim()) {
+        const items = checklistMatch[1].trim()
+            .split('\n')
+            .map(l => l.replace(/^[-•*]\s*/, '').trim())
+            .filter(l => l.length > 0);
+
+        html += `<div class="ai-tip-section">
+                    <div class="ai-tip-section-title">📋 NGO Pickup Checklist</div>
+                    <ul class="ai-tip-checklist">
+                        ${items.map(item => `<li>${escapeHtml(item)}</li>`).join('')}
+                    </ul>
+                 </div>`;
+    }
+
+    // Fallback: show raw text if headings weren't matched
+    if (!safetyMatch && !checklistMatch) {
+        html += `<p class="ai-tip-text">${escapeHtml(raw.trim())}</p>`;
+    }
+
+    html += '<div class="ai-tip-disclaimer">AI-generated. Verify before distribution.</div>';
+    html += '</div>';
+    return html;
 }
 
 /** Reads donations from storage and renders only Available, non-expired ones. */
@@ -674,4 +845,5 @@ function showClaimSuccessToast(ngoName) {
 document.addEventListener('DOMContentLoaded', () => {
     renderDonorListings();
     renderAvailableListings();
+    initGeminiKeyPanel();
 });

@@ -356,6 +356,26 @@
         <div class="dashboard-body">
             <div class="container">
 
+                <!-- Gemini API Key Panel -->
+                <div class="gemini-key-panel" id="gemini-key-panel">
+                    <div class="gemini-key-inner">
+                        <span class="gemini-key-icon">✨</span>
+                        <div class="gemini-key-fields">
+                            <label class="gemini-key-label" for="gemini-api-key-input">Gemini API Key</label>
+                            <input
+                                type="password"
+                                id="gemini-api-key-input"
+                                class="gemini-key-input"
+                                placeholder="Paste your Gemini API key here"
+                                autocomplete="off"
+                                spellcheck="false"
+                            >
+                        </div>
+                        <button class="btn-save-key" id="btn-save-gemini-key">Save Key</button>
+                    </div>
+                    <p class="gemini-key-hint" id="gemini-key-status"></p>
+                </div>
+
                 <!-- Search and Filter Bar -->
                 <div class="filter-bar">
                     <div class="search-box">
@@ -424,7 +444,7 @@
                 <div class="footer-contact">
                     <h4>Contact Us</h4>
                     <p>📧 contact@foodrescue.org</p>
-                    <p>📞 +91 98765 43210</p>
+                    <p>📞 +91 00000 00000</p>
                 </div>
             </div>
             <div class="footer-bottom">
