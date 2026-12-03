@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FoodRescue - Fighting Hunger Together</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <span class="logo-icon">🍽️</span>
+                <span class="logo-text">FoodRescue</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home" class="nav-link active">Home</a></li>
+                <li><a href="#how-it-works" class="nav-link">How It Works</a></li>
+                <li><a href="#available-listings" class="nav-link">Available Food</a></li>
+                <li><a href="#donor-dashboard" class="nav-link">Donate Food</a></li>
+                <li><a href="#ngo-dashboard" class="nav-link">NGO Portal</a></li>
+            </ul>
+            <button class="nav-toggle" aria-label="Toggle navigation">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Landing Page Section -->
+    <section id="home" class="page-section active">
+        <!-- Hero Section -->
+        <div class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <h1 class="hero-title">Fighting Hunger, One Meal at a Time</h1>
+                    <p class="hero-subtitle">Connect surplus food from restaurants, canteens, and events with those who need it most</p>
+                    <div class="hero-buttons">
+                        <button class="btn btn-primary" id="btn-donor">
+                            <span>I'm a Donor</span>
+                            <span class="btn-icon">→</span>
+                        </button>
+                        <button class="btn btn-secondary" id="btn-ngo">
+                            <span>I'm an NGO</span>
+                            <span class="btn-icon">→</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <div class="hero-card">
+                        <div class="card-icon">🥘</div>
+                        <h3>Fresh Food Available</h3>
+                        <p>50 kg from College Canteen</p>
+                        <span class="badge">Available Now</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stats Bar -->
+        <div class="stats-bar">
+            <div class="container">
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-number">15,432</div>
+                        <div class="stat-label">Meals Donated</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">234</div>
+                        <div class="stat-label">Active Donors</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">45</div>
+                        <div class="stat-label">Partner NGOs</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">8,500</div>
+                        <div class="stat-label">People Fed</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- How It Works Section -->
+        <div id="how-it-works" class="how-it-works">
+            <div class="container">
+                <h2 class="section-title">How It Works</h2>
+                <p class="section-subtitle">Simple steps to make a big difference</p>
+                
+                <div class="steps-grid">
+                    <div class="step-card">
+                        <div class="step-number">1</div>
+                        <div class="step-icon">📱</div>
+                        <h3 class="step-title">Register & Post</h3>
+                        <p class="step-description">Restaurants, canteens, and event organizers register and post available surplus food with details</p>
+                    </div>
+                    
+                    <div class="step-card">
+                        <div class="step-number">2</div>
+                        <div class="step-icon">🔔</div>
+                        <h3 class="step-title">NGOs Get Notified</h3>
+                        <p class="step-description">Registered NGOs and volunteers receive instant notifications about food availability nearby</p>
+                    </div>
+                    
+                    <div class="step-card">
+                        <div class="step-number">3</div>
+                        <div class="step-icon">🚚</div>
+                        <h3 class="step-title">Pickup & Distribute</h3>
+                        <p class="step-description">NGOs coordinate pickup and distribute food to communities in need, tracking impact</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Impact Section Preview -->
+        <div id="impact" class="impact-preview">
+            <div class="container">
+                <div class="impact-content">
+                    <h2 class="section-title">Our Growing Impact</h2>
+                    <p class="section-subtitle">Together, we're making a real difference</p>
+                    
+                    <div class="impact-highlights">
+                        <div class="highlight-card">
+                            <div class="highlight-icon">🌍</div>
+                            <h3>Environmental Impact</h3>
+                            <p class="highlight-stat">12.5 tons</p>
+                            <p class="highlight-label">Food waste prevented</p>
+                        </div>
+                        
+                        <div class="highlight-card">
+                            <div class="highlight-icon">❤️</div>
+                            <h3>Social Impact</h3>
+                            <p class="highlight-stat">8,500+</p>
+                            <p class="highlight-label">People fed this month</p>
+                        </div>
+                        
+                        <div class="highlight-card">
+                            <div class="highlight-icon">🤝</div>
+                            <h3>Community Impact</h3>
+                            <p class="highlight-stat">234</p>
+                            <p class="highlight-label">Active partnerships</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =============================================
+         DONOR DASHBOARD SECTION
+         ============================================= -->
+    <section id="donor-dashboard" class="page-section">
+        <div class="dashboard-header donor-header">
+            <div class="container">
+                <div class="dashboard-header-content">
+                    <div>
+                        <h1 class="dashboard-title">Donor Dashboard</h1>
+                        <p class="dashboard-subtitle">List your surplus food and help reduce waste</p>
+                    </div>
+                    <div class="donor-summary">
+                        <div class="summary-chip">
+                            <span class="summary-icon">📦</span>
+                            <span id="donor-total-count">0</span>
+                            <span>Total Listings</span>
+                        </div>
+                        <div class="summary-chip">
+                            <span class="summary-icon">✅</span>
+                            <span id="donor-available-count">0</span>
+                            <span>Available</span>
+                        </div>
+                        <div class="summary-chip">
+                            <span class="summary-icon">🤝</span>
+                            <span id="donor-claimed-count">0</span>
+                            <span>Claimed</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="dashboard-body">
+            <div class="container">
+                <div class="dashboard-layout">
+
+                    <!-- LEFT: Donation Form -->
+                    <div class="form-panel">
+                        <div class="panel-card">
+                            <h2 class="panel-title">
+                                <span class="panel-title-icon">➕</span>
+                                Post Surplus Food
+                            </h2>
+
+                            <!-- Success message (hidden by default) -->
+                            <div id="form-success" class="form-success hidden">
+                                <span>🎉</span>
+                                <span>Donation posted successfully!</span>
+                            </div>
+
+                            <form id="donation-form" novalidate>
+
+                                <div class="form-group">
+                                    <label class="form-label" for="food-name">
+                                        Food Name <span class="required">*</span>
+                                    </label>
+                                    <input
+                                        type="text"
+                                        id="food-name"
+                                        class="form-input"
+                                        placeholder="e.g. Biryani, Sandwiches, Dal Rice"
+                                        maxlength="80"
+                                    >
+                                    <span class="form-error" id="error-food-name"></span>
+                                </div>
+
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label class="form-label" for="food-quantity">
+                                            Quantity <span class="required">*</span>
+                                        </label>
+                                        <input
+                                            type="number"
+                                            id="food-quantity"
+                                            class="form-input"
+                                            placeholder="e.g. 20"
+                                            min="1"
+                                            max="10000"
+                                        >
+                                        <span class="form-error" id="error-food-quantity"></span>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label" for="food-unit">Unit</label>
+                                        <select id="food-unit" class="form-input form-select">
+                                            <option value="kg">kg</option>
+                                            <option value="portions">Portions</option>
+                                            <option value="packets">Packets</option>
+                                            <option value="boxes">Boxes</option>
+                                            <option value="litres">Litres</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label" for="food-category">
+                                        Category <span class="required">*</span>
+                                    </label>
+                                    <select id="food-category" class="form-input form-select">
+                                        <option value="">— Select a category —</option>
+                                        <option value="Cooked Meals">🍛 Cooked Meals</option>
+                                        <option value="Bakery & Bread">🥖 Bakery & Bread</option>
+                                        <option value="Fruits & Vegetables">🥦 Fruits & Vegetables</option>
+                                        <option value="Beverages">🧃 Beverages</option>
+                                        <option value="Snacks & Sweets">🍬 Snacks & Sweets</option>
+                                        <option value="Dairy Products">🥛 Dairy Products</option>
+                                        <option value="Raw Ingredients">🌾 Raw Ingredients</option>
+                                        <option value="Other">📦 Other</option>
+                                    </select>
+                                    <span class="form-error" id="error-food-category"></span>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label" for="food-location">
+                                        Pickup Location <span class="required">*</span>
+                                    </label>
+                                    <input
+                                        type="text"
+                                        id="food-location"
+                                        class="form-input"
+                                        placeholder="e.g. MG Road, Bangalore"
+                                        maxlength="100"
+                                    >
+                                    <span class="form-error" id="error-food-location"></span>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label" for="food-expiry">
+                                        Pickup Deadline <span class="required">*</span>
+                                    </label>
+                                    <input
+                                        type="datetime-local"
+                                        id="food-expiry"
+                                        class="form-input"
+                                    >
+                                    <span class="form-hint">Food must be picked up before this time</span>
+                                    <span class="form-error" id="error-food-expiry"></span>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label" for="donor-name">
+                                        Your Name / Organisation <span class="required">*</span>
+                                    </label>
+                                    <input
+                                        type="text"
+                                        id="donor-name"
+                                        class="form-input"
+                                        placeholder="e.g. City Café or Ravi Kumar"
+                                        maxlength="80"
+                                    >
+                                    <span class="form-error" id="error-donor-name"></span>
+                                </div>
+
+                                <button type="submit" class="btn btn-primary btn-full" id="submit-donation">
+                                    <span>Post Donation</span>
+                                    <span class="btn-icon">🍱</span>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- RIGHT: Donation Listings -->
+                    <div class="listings-panel">
+                        <div class="listings-header">
+                            <h2 class="panel-title">
+                                <span class="panel-title-icon">📋</span>
+                                Your Listings
+                            </h2>
+                            <div class="listings-filter">
+                                <button class="filter-btn active" data-filter="all">All</button>
+                                <button class="filter-btn" data-filter="Available">Available</button>
+                                <button class="filter-btn" data-filter="Claimed">Claimed</button>
+                            </div>
+                        </div>
+
+                        <!-- Empty state shown when no donations exist -->
+                        <div id="donor-empty-state" class="empty-state">
+                            <div class="empty-icon">🥡</div>
+                            <h3>No listings yet</h3>
+                            <p>Fill in the form to post your first food donation</p>
+                        </div>
+
+                        <!-- Cards injected here by JavaScript -->
+                        <div id="donor-listings-grid" class="listings-grid"></div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =============================================
+         AVAILABLE FOOD LISTINGS SECTION
+         ============================================= -->
+    <section id="available-listings" class="page-section">
+        <div class="dashboard-header listings-header-bg">
+            <div class="container">
+                <div class="dashboard-header-content">
+                    <div>
+                        <h1 class="dashboard-title">Available Food Listings</h1>
+                        <p class="dashboard-subtitle">Browse and claim surplus food near you</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="dashboard-body">
+            <div class="container">
+
+                <!-- Search and Filter Bar -->
+                <div class="filter-bar">
+                    <div class="search-box">
+                        <span class="search-icon">🔍</span>
+                        <input 
+                            type="text" 
+                            id="listings-search" 
+                            class="search-input" 
+                            placeholder="Search by food name or location..."
+                        >
+                    </div>
+                    <div class="category-filter">
+                        <label class="filter-label">Category:</label>
+                        <select id="listings-category-filter" class="form-input form-select">
+                            <option value="all">All Categories</option>
+                            <option value="Cooked Meals">🍛 Cooked Meals</option>
+                            <option value="Bakery & Bread">🥖 Bakery & Bread</option>
+                            <option value="Fruits & Vegetables">🥦 Fruits & Vegetables</option>
+                            <option value="Beverages">🧃 Beverages</option>
+                            <option value="Snacks & Sweets">🍬 Snacks & Sweets</option>
+                            <option value="Dairy Products">🥛 Dairy Products</option>
+                            <option value="Raw Ingredients">🌾 Raw Ingredients</option>
+                            <option value="Other">📦 Other</option>
+                        </select>
+                    </div>
+                    <button class="btn-clear-filters" id="clear-filters">Clear Filters</button>
+                </div>
+
+                <!-- Available count banner -->
+                <div class="available-count-banner">
+                    <span id="available-listings-count">0</span> available food listings
+                </div>
+
+                <!-- Empty state when no available food -->
+                <div id="available-empty-state" class="empty-state hidden">
+                    <div class="empty-icon">🍽️</div>
+                    <h3>No available food right now</h3>
+                    <p>Check back later or contact donors directly</p>
+                </div>
+
+                <!-- Available food cards grid -->
+                <div id="available-listings-grid" class="available-grid"></div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <span class="logo-icon">🍽️</span>
+                    <span class="logo-text">FoodRescue</span>
+                    <p class="footer-tagline">Fighting hunger together, one meal at a time</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#how-it-works">How It Works</a></li>
+                        <li><a href="#donor-dashboard">Donate</a></li>
+                        <li><a href="#ngo-dashboard">NGO Portal</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h4>Contact Us</h4>
+                    <p>📧 contact@foodrescue.org</p>
+                    <p>📞 +91 98765 43210</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 FoodRescue. Built with ❤️ for the community.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =============================================
+         CLAIM MODAL
+         ============================================= -->
+    <div class="claim-modal-overlay" id="claim-modal-overlay">
+        <div class="claim-modal">
+            <div class="claim-modal-header">
+                <h2 class="claim-modal-title">Claim This Donation?</h2>
+                <p class="claim-modal-subtitle">You are about to claim this food donation for pickup</p>
+            </div>
+            <div class="claim-modal-body">
+                <div class="form-group">
+                    <label class="form-label" for="ngo-name-input">
+                        Your NGO / Organisation Name <span class="required">*</span>
+                    </label>
+                    <input 
+                        type="text" 
+                        id="ngo-name-input" 
+                        class="form-input"
+                        placeholder="e.g. Hope Foundation"
+                        maxlength="100"
+                    >
+                    <span class="form-error" id="error-ngo-name"></span>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="ngo-contact-input">
+                        Contact Number <span class="required">*</span>
+                    </label>
+                    <input 
+                        type="tel" 
+                        id="ngo-contact-input" 
+                        class="form-input"
+                        placeholder="e.g. +91 98765 43210"
+                        maxlength="20"
+                    >
+                    <span class="form-error" id="error-ngo-contact"></span>
+                </div>
+            </div>
+            <div class="claim-modal-actions">
+                <button class="btn-modal-cancel" id="btn-modal-cancel">Cancel</button>
+                <button class="btn-modal-confirm" id="btn-modal-confirm">Confirm Claim</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
